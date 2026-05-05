@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Busca Imoveis 013">
+  <defs>
+    <linearGradient id="bi013-house" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D8B77F" />
+      <stop offset="50%" stop-color="#C9A76A" />
+      <stop offset="100%" stop-color="#B8955A" />
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="#061525" />
+  <g transform="translate(4,4)">
+    <path
+      fill="url(#bi013-house)"
+      d="M12 3l9 8v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1V11l9-8z"
+    />
+    <svg
+      x="9.25"
+      y="9.25"
+      width="14.5"
+      height="14.5"
+      viewBox="0 0 24 24"
+      overflow="visible"
+    >
+      <path
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z"
+      />
+    </svg>
+  </g>
+</svg>

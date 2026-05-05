@@ -1,0 +1,1122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variáveis de contraste para acessibilidade */
+:root {
+  --gold: #C7A465;
+  --gold-contrast: #b99545;
+}
+
+/* === FIX DEFINITIVO DE CONTRASTE E LEGIBILIDADE === */
+
+/* BASE GERAL - CORREÇÃO DE SCROLL DUPLICADO */
+/* Apenas HTML deve ter scroll, body NÃO */
+html {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  height: 100%;
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  /* Otimização de performance para scroll fluido */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scroll-padding-top: 0;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #1E293B !important; /* azul-cinza escuro neutro - FORÇAR */
+  transition: background-color 0.5s ease, color 0.5s ease;
+  scroll-padding-top: 4rem;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  line-height: 1.7;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+  width: 100%;
+  max-width: 100vw;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  height: auto;
+}
+
+/* FORÇAR: Body NUNCA deve ter scroll próprio */
+body,
+body.overflow-y-auto,
+body[style*="overflow-y: auto"],
+body[style*="overflowY: auto"] {
+  overflow-y: visible !important;
+  overflow-x: hidden !important;
+}
+
+@supports (-webkit-touch-callout: none) {
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* FUNDO CLARO → TEXTO ESCURO (FORÇAR EM TODOS OS ELEMENTOS) */
+/* EXCLUIR NAVBAR E BOTÕES DO HERO DAS REGRAS GLOBAIS - EXCLUSÃO ESPECÍFICA */
+.bg-white:not(nav):not(nav *):not(.hero-search-card button):not(.hero-search-card button *),
+.bg-white *:not(nav):not(nav *):not(.text-white):not(.text-gray-100):not(.text-gray-200):not(.text-gray-300):not(.bg-accent):not(.bg-primary):not(img):not(Image):not(svg):not([class*="image"]):not([class*="img"]):not([role="navigation"]):not([role="navigation"] *):not(.hero-search-card button):not(.hero-search-card button *),
+.bg-neutral013bg,
+.bg-neutral013bg *:not(nav[role="navigation"]):not(nav[role="navigation"] *):not(.text-white):not(.text-gray-100):not(.text-gray-200):not(.text-gray-300):not(.bg-accent):not(.bg-primary):not(img):not(Image):not(svg):not([class*="image"]):not([class*="img"]),
+.bg-neutral013soft,
+.bg-neutral013soft *:not(nav[role="navigation"]):not(nav[role="navigation"] *):not(.text-white):not(.text-gray-100):not(.text-gray-200):not(.text-gray-300):not(.bg-accent):not(.bg-primary):not(img):not(Image):not(svg):not([class*="image"]):not([class*="img"]),
+section.bg-white,
+section.bg-white *:not(nav[role="navigation"]):not(nav[role="navigation"] *):not(.text-white):not(.text-gray-100):not(.text-gray-200):not(.text-gray-300):not(.bg-accent):not(.bg-primary):not(img):not(Image):not(svg):not([class*="image"]):not([class*="img"]),
+section.bg-neutral013bg,
+section.bg-neutral013bg *:not(nav[role="navigation"]):not(nav[role="navigation"] *):not(.text-white):not(.text-gray-100):not(.text-gray-200):not(.text-gray-300):not(.bg-accent):not(.bg-primary):not(img):not(Image):not(svg):not([class*="image"]):not([class*="img"]),
+section.bg-neutral013soft,
+section.bg-neutral013soft *:not(nav[role="navigation"]):not(nav[role="navigation"] *):not(.text-white):not(.text-gray-100):not(.text-gray-200):not(.text-gray-300):not(.bg-accent):not(.bg-primary):not(img):not(Image):not(svg):not([class*="image"]):not([class*="img"]) {
+  color: #1E293B !important;
+}
+
+
+/* FUNDO ESCURO → TEXTO CLARO (FORÇAR EM TODOS OS ELEMENTOS) */
+.bg-primary,
+.bg-primary *:not(.text-gray-900):not(.text-gray-800):not(.text-gray-700):not(.text-gray-600):not(.bg-white):not(.bg-neutral013soft),
+.bg-neutral013dark,
+.bg-neutral013dark *:not(.text-gray-900):not(.text-gray-800):not(.text-gray-700):not(.text-gray-600):not(.bg-white):not(.bg-neutral013soft),
+.bg-primary-800,
+.bg-primary-800 *:not(.text-gray-900):not(.text-gray-800):not(.text-gray-700):not(.text-gray-600):not(.bg-white):not(.bg-neutral013soft),
+.bg-primary-900,
+.bg-primary-900 *:not(.text-gray-900):not(.text-gray-800):not(.text-gray-700):not(.text-gray-600):not(.bg-white):not(.bg-neutral013soft),
+section.bg-primary,
+section.bg-primary *:not(.text-gray-900):not(.text-gray-800):not(.text-gray-700):not(.text-gray-600):not(.bg-white):not(.bg-neutral013soft),
+section.bg-neutral013dark,
+section.bg-neutral013dark *:not(.text-gray-900):not(.text-gray-800):not(.text-gray-700):not(.text-gray-600):not(.bg-white):not(.bg-neutral013soft) {
+  color: #F9FAFB !important;
+}
+
+/* === NAVBAR - CORREÇÃO DEFINITIVA - SOBRESCREVER TUDO === */
+/* Background da navbar - FORÇAR BRANCO NO MODO CLARO */
+nav[role="navigation"].bg-white,
+nav[role="navigation"].bg-white\/98 {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Background da navbar - FORÇAR ESCURO NO MODO ESCURO */
+html.dark nav[role="navigation"].dark\:bg-neutral013dark\/95,
+html.dark nav[role="navigation"].dark\:bg-neutral013dark\/90 {
+  background-color: rgba(11, 26, 42, 0.95) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Links da navbar - MODO CLARO - FORÇAR CORES ESCURAS E VISÍVEIS */
+/* Aplicar diretamente sem herança */
+nav[role="navigation"] a.text-gray-900 {
+  color: #111827 !important;
+  font-weight: 500 !important;
+}
+
+/* Links sem classe específica no modo claro */
+nav[role="navigation"]:not(.dark) a:not(.text-white):not(.bg-accent):not(.bg-primary):not(.text-accent) {
+  color: #111827 !important;
+  font-weight: 500 !important;
+}
+
+nav[role="navigation"] a.text-gray-900:hover,
+nav[role="navigation"] a.hover\:text-primary:hover {
+  color: #0D3B66 !important;
+}
+
+/* Links da navbar - MODO ESCURO - FORÇAR CORES CLARAS E VISÍVEIS */
+html.dark nav[role="navigation"] a.dark\:text-white,
+html.dark nav[role="navigation"] a.text-white,
+html.dark nav[role="navigation"] a:not(.text-gray-900):not(.bg-accent):not(.bg-primary) {
+  color: #FFFFFF !important;
+  font-weight: 500 !important;
+}
+
+html.dark nav[role="navigation"] a.dark\:text-white:hover,
+html.dark nav[role="navigation"] a.text-white:hover,
+html.dark nav[role="navigation"] a.hover\:text-accent-400:hover,
+html.dark nav[role="navigation"] a.dark\:hover\:text-accent-400:hover {
+  color: #C9A76A !important;
+}
+
+/* Ícones SVG da navbar - MODO CLARO */
+nav[role="navigation"] svg.text-gray-900,
+nav[role="navigation"] .navbar-icon.text-gray-900 {
+  color: #111827 !important;
+  stroke: #111827 !important;
+  fill: none !important;
+}
+
+nav[role="navigation"] svg.text-accent-500,
+nav[role="navigation"] .navbar-icon.text-accent-500 {
+  color: #C9A76A !important;
+  stroke: #C9A76A !important;
+  fill: none !important;
+}
+
+/* Ícones SVG da navbar - MODO ESCURO */
+html.dark nav[role="navigation"] svg.text-white,
+html.dark nav[role="navigation"] svg.dark\:text-white,
+html.dark nav[role="navigation"] .navbar-icon.text-white,
+html.dark nav[role="navigation"] .navbar-icon.dark\:text-white {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  fill: none !important;
+}
+
+html.dark nav[role="navigation"] svg.text-accent-400,
+html.dark nav[role="navigation"] .navbar-icon.text-accent-400 {
+  color: #C9A76A !important;
+  stroke: #C9A76A !important;
+  fill: none !important;
+}
+
+/* Texto do logo - MODO CLARO */
+nav[role="navigation"] a.text-gray-900,
+nav[role="navigation"] a.text-gray-900 span {
+  color: #111827 !important;
+}
+
+/* Texto do logo - MODO ESCURO */
+html.dark nav[role="navigation"] a.text-white,
+html.dark nav[role="navigation"] a.dark\:text-white,
+html.dark nav[role="navigation"] a.text-white span,
+html.dark nav[role="navigation"] a.dark\:text-white span {
+  color: #FFFFFF !important;
+}
+
+/* Botões da navbar */
+nav[role="navigation"] button {
+  color: inherit !important;
+}
+
+nav[role="navigation"] button.text-gray-900 {
+  color: #111827 !important;
+}
+
+html.dark nav[role="navigation"] button.text-white,
+html.dark nav[role="navigation"] button.dark\:text-white {
+  color: #FFFFFF !important;
+}
+
+/* Menu mobile - garantir visibilidade */
+nav[role="navigation"] ~ div[role="menu"],
+div[role="menu"] {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+html.dark nav[role="navigation"] ~ div[role="menu"],
+html.dark div[role="menu"] {
+  background-color: rgba(11, 26, 42, 0.95) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Links do menu mobile */
+div[role="menu"] a.text-gray-900 {
+  color: #111827 !important;
+  font-weight: 500 !important;
+}
+
+html.dark div[role="menu"] a.text-white,
+html.dark div[role="menu"] a.dark\:text-white {
+  color: #FFFFFF !important;
+  font-weight: 500 !important;
+}
+
+/* LINKS EM FUNDOS CLAROS */
+.bg-white a:not(.text-white):not(.bg-accent):not(.bg-primary),
+.bg-neutral013bg a:not(.text-white):not(.bg-accent):not(.bg-primary),
+.bg-neutral013soft a:not(.text-white):not(.bg-accent):not(.bg-primary),
+section.bg-white a:not(.text-white):not(.bg-accent):not(.bg-primary),
+section.bg-neutral013bg a:not(.text-white):not(.bg-accent):not(.bg-primary),
+section.bg-neutral013soft a:not(.text-white):not(.bg-accent):not(.bg-primary) {
+  color: #0D3B66 !important;
+}
+
+.bg-white a:not(.text-white):not(.bg-accent):not(.bg-primary):hover,
+.bg-neutral013bg a:not(.text-white):not(.bg-accent):not(.bg-primary):hover,
+.bg-neutral013soft a:not(.text-white):not(.bg-accent):not(.bg-primary):hover,
+section.bg-white a:not(.text-white):not(.bg-accent):not(.bg-primary):hover,
+section.bg-neutral013bg a:not(.text-white):not(.bg-accent):not(.bg-primary):hover,
+section.bg-neutral013soft a:not(.text-white):not(.bg-accent):not(.bg-primary):hover {
+  color: #C9A76A !important;
+}
+
+/* LINKS EM FUNDOS ESCUROS */
+.bg-primary a:not(.text-gray-900):not(.bg-accent):not(.bg-white),
+.bg-neutral013dark a:not(.text-gray-900):not(.bg-accent):not(.bg-white),
+.bg-primary-800 a:not(.text-gray-900):not(.bg-accent):not(.bg-white),
+.bg-primary-900 a:not(.text-gray-900):not(.bg-accent):not(.bg-white),
+section.bg-primary a:not(.text-gray-900):not(.bg-accent):not(.bg-white),
+section.bg-neutral013dark a:not(.text-gray-900):not(.bg-accent):not(.bg-white) {
+  color: #F9FAFB !important;
+}
+
+.bg-primary a:not(.text-gray-900):not(.bg-accent):not(.bg-white):hover,
+.bg-neutral013dark a:not(.text-gray-900):not(.bg-accent):not(.bg-white):hover,
+.bg-primary-800 a:not(.text-gray-900):not(.bg-accent):not(.bg-white):hover,
+.bg-primary-900 a:not(.text-gray-900):not(.bg-accent):not(.bg-white):hover,
+section.bg-primary a:not(.text-gray-900):not(.bg-accent):not(.bg-white):hover,
+section.bg-neutral013dark a:not(.text-gray-900):not(.bg-accent):not(.bg-white):hover {
+  color: #C9A76A !important;
+}
+
+/* MODO ESCURO */
+html.dark body {
+  background-color: #0B1A2A;
+  color: #E5E7EB !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-white *:not(.text-gray-900):not(.text-gray-800):not(.bg-accent):not(.bg-primary),
+html.dark .bg-neutral013bg,
+html.dark .bg-neutral013bg *:not(.text-gray-900):not(.text-gray-800):not(.bg-accent):not(.bg-primary),
+html.dark .bg-neutral013soft,
+html.dark .bg-neutral013soft *:not(.text-gray-900):not(.text-gray-800):not(.bg-accent):not(.bg-primary),
+html.dark section.bg-white,
+html.dark section.bg-white *:not(.text-gray-900):not(.text-gray-800):not(.bg-accent):not(.bg-primary),
+html.dark section.bg-neutral013bg,
+html.dark section.bg-neutral013bg *:not(.text-gray-900):not(.text-gray-800):not(.bg-accent):not(.bg-primary),
+html.dark section.bg-neutral013soft,
+html.dark section.bg-neutral013soft *:not(.text-gray-900):not(.text-gray-800):not(.bg-accent):not(.bg-primary) {
+  color: #E5E7EB !important;
+}
+
+html.dark .bg-primary,
+html.dark .bg-primary *:not(.text-white):not(.bg-white):not(.bg-neutral013soft),
+html.dark .bg-neutral013dark,
+html.dark .bg-neutral013dark *:not(.text-white):not(.bg-white):not(.bg-neutral013soft),
+html.dark section.bg-primary,
+html.dark section.bg-primary *:not(.text-white):not(.bg-white):not(.bg-neutral013soft),
+html.dark section.bg-neutral013dark,
+html.dark section.bg-neutral013dark *:not(.text-white):not(.bg-white):not(.bg-neutral013soft) {
+  color: #FFFFFF !important;
+}
+
+/* Transições suaves para todos os elementos - otimizado para performance */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, transform, box-shadow;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Desabilitar transições durante scroll ativo para máxima fluidez */
+html.scrolling *,
+html.scrolling nav[role="navigation"] *,
+html.scrolling section * {
+  transition-duration: 0ms !important;
+  transition-delay: 0ms !important;
+}
+
+/* Otimização de performance para scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Acelerar composição de camadas durante scroll - Ultra otimizado para 100% fluido */
+nav[role="navigation"],
+header[role="navigation"] {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  contain: layout style paint;
+  isolation: isolate;
+  /* Otimização de GPU máxima */
+  -webkit-transform: translateZ(0);
+  -moz-transform: translateZ(0);
+  -ms-transform: translateZ(0);
+  -o-transform: translateZ(0);
+  /* Reduzir repaints e reflows */
+  -webkit-font-smoothing: subpixel-antialiased;
+  -moz-osx-font-smoothing: auto;
+  /* Content visibility para performance */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 80px;
+}
+
+/* Otimizar todos os elementos durante scroll - Ultra performance */
+body,
+main,
+section {
+  contain: layout style;
+  transform: translateZ(0);
+  /* Reduzir complexidade de renderização */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
+}
+
+/* Otimizar scroll global */
+html {
+  /* Scroll suave e performático */
+  scroll-behavior: smooth;
+  /* Aceleração de hardware */
+  transform: translateZ(0);
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Reduzir repaints durante scroll */
+* {
+  /* Evitar cálculos pesados durante scroll */
+  box-sizing: border-box;
+}
+
+/* Otimizar imagens durante scroll */
+img {
+  content-visibility: auto;
+  will-change: auto;
+}
+
+/* Reduzir trabalho durante scroll */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* === ACESSIBILIDADE - FOCO VISÍVEL === */
+*:focus-visible {
+  outline: 3px solid #C7A465 !important;
+  outline-offset: 3px !important;
+  border-radius: 4px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #C7A465 !important;
+  outline-offset: 3px !important;
+}
+
+/* Melhorar contraste para acessibilidade AA+ */
+.text-accent-500,
+.text-accent-400 {
+  color: #C7A465 !important;
+}
+
+.bg-accent-500,
+.bg-accent-400 {
+  background-color: #C7A465 !important;
+}
+
+/* Hover com contraste melhorado */
+a:hover, button:hover {
+  color: var(--gold-contrast);
+  transition: color 0.2s ease-in-out;
+}
+
+/* Contraste melhorado para texto sobre fundo claro */
+.bg-white .text-primary,
+.bg-neutral013bg .text-primary {
+  color: #0D3B66 !important;
+}
+
+/* Contraste melhorado para texto sobre fundo escuro */
+.bg-primary .text-white,
+.bg-neutral013dark .text-white {
+  color: #FFFFFF !important;
+}
+
+/*
+ * Dashboard (shell com .bg-neutral013bg): regras acima forçam cor em quase todos os filhos.
+ * Classes Tailwind como text-white/80 ou text-[#hex] NÃO entram nos :not(.text-white), então o
+ * subtítulo e o botão "Sair" herdavam #1E293B — ilegível sobre o hero azul. Corrigir com escopo fechado.
+ */
+.bg-neutral013bg header[data-dashboard-pro-hero] h1.text-white,
+html.dark .bg-neutral013bg header[data-dashboard-pro-hero] h1.text-white {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.bg-neutral013bg header[data-dashboard-pro-hero] p.dashboard-pro-hero-subtitle,
+html.dark .bg-neutral013bg header[data-dashboard-pro-hero] p.dashboard-pro-hero-subtitle {
+  color: rgba(255, 255, 255, 0.88) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+/* Cadastro imóvel: cartão .bg-white força texto escuro; botão “Inserir vídeo” fica ilegível com hover global em buttons */
+.bg-white button.cadastro-video-insert-btn,
+.bg-white button.cadastro-video-insert-btn:hover:not(:disabled),
+.bg-white button.cadastro-video-insert-btn:focus,
+.bg-white button.cadastro-video-insert-btn:focus-visible,
+.bg-white button.cadastro-video-insert-btn:active:not(:disabled),
+.bg-white button.cadastro-video-insert-btn:disabled {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.bg-neutral013bg button.dashboard-pro-logout,
+html.dark .bg-neutral013bg button.dashboard-pro-logout {
+  color: #d9b98e !important;
+  -webkit-text-fill-color: #d9b98e !important;
+  background-color: rgba(217, 185, 142, 0.1) !important;
+  border-color: rgba(217, 185, 142, 0.35) !important;
+}
+
+.bg-neutral013bg button.dashboard-pro-logout:hover,
+html.dark .bg-neutral013bg button.dashboard-pro-logout:hover {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background-color: rgba(217, 185, 142, 0.22) !important;
+}
+
+.bg-neutral013bg button.dashboard-pro-logout svg,
+html.dark .bg-neutral013bg button.dashboard-pro-logout svg {
+  color: #d9b98e !important;
+  stroke: #d9b98e !important;
+}
+
+.bg-neutral013bg button.dashboard-pro-logout:hover svg,
+html.dark .bg-neutral013bg button.dashboard-pro-logout:hover svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Respeitar preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Manter transições rápidas para interações */
+button, a, [role="button"] {
+  transition-duration: 100ms;
+}
+
+/* === CORREÇÃO ESPECÍFICA PARA CARD DE BUSCA NO HERO === */
+/* Título do card */
+.hero-search-card h3 {
+  color: #FFFFFF !important;
+  text-shadow: 0 3px 8px rgba(0,0,0,0.9), 0 2px 4px rgba(0,0,0,0.8), 0 0 8px rgba(0,0,0,0.6) !important;
+  font-weight: 700 !important;
+}
+
+/* SELECTS - FORÇAR VISIBILIDADE TOTAL - REGRAS ULTRA ESPECÍFICAS */
+.hero-select,
+.hero-search-card select,
+.hero-search-card .hero-select,
+.hero-search-card form select {
+  color: #111827 !important;
+  font-weight: 600 !important;
+  background-color: #FFFFFF !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+/* FORÇAR COR DO TEXTO DO SELECT */
+.hero-select,
+.hero-search-card select,
+.hero-search-card form select {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+/* OPTIONS - FORÇAR VISIBILIDADE */
+.hero-select option,
+.hero-search-card select option,
+.hero-search-card form select option,
+select.hero-select option {
+  color: #111827 !important;
+  font-weight: 600 !important;
+  background-color: #FFFFFF !important;
+  padding: 8px !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+.hero-select option:disabled,
+.hero-search-card select option:disabled,
+.hero-search-card form select option:disabled {
+  color: #6B7280 !important;
+  font-weight: 600 !important;
+  -webkit-text-fill-color: #6B7280 !important;
+}
+
+.hero-select option:checked,
+.hero-select option:hover,
+.hero-select option:focus,
+.hero-search-card select option:checked,
+.hero-search-card select option:hover,
+.hero-search-card select option:focus,
+.hero-search-card form select option:checked,
+.hero-search-card form select option:hover,
+.hero-search-card form select option:focus {
+  background-color: #F3F4F6 !important;
+  color: #111827 !important;
+  font-weight: 700 !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+.hero-select:focus,
+.hero-search-card select:focus,
+.hero-search-card form select:focus {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+/* GARANTIR QUE O TEXTO SELECIONADO SEJA VISÍVEL */
+.hero-select option[selected],
+.hero-search-card select option[selected] {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+/* === RESTAURAÇÃO VISUAL DE ELEMENTOS INTERATIVOS === */
+
+/* Imagens - restaurar visibilidade e remover cor de texto herdada */
+/* svg.lucide excluído: color: transparent anula currentColor e some com ícones Lucide */
+img, picture, video, svg:not(.lucide) {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  color: transparent !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+}
+
+/* Ícones Lucide - restaurar cor original */
+/* Apenas para ícones que não têm fill definido */
+svg:not([fill]):not([class*="fill-"]), 
+svg path:not([fill]):not([class*="fill-"]) {
+  stroke: currentColor !important;
+  fill: none !important;
+}
+
+/* Corrige transparência em fundos */
+.bg-white img,
+.bg-neutral013bg img,
+.bg-neutral013soft img {
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* === NAVBAR - REGRAS FINAIS QUE SOBRESCREVEM TUDO === */
+/* Garantir que a navbar NÃO seja afetada pelas regras globais */
+nav[role="navigation"] {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+html.dark nav[role="navigation"] {
+  background-color: rgba(11, 26, 42, 0.95) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* === LINKS DO MENU - REGRAS ULTRA ESPECÍFICAS === */
+/* MODO CLARO - TODOS OS LINKS DA NAVBAR */
+html:not(.dark) nav[role="navigation"] a.text-gray-900,
+html:not(.dark) nav[role="navigation"] div a.text-gray-900,
+html:not(.dark) nav[role="navigation"] a:not(.bg-accent):not(.bg-primary) {
+  color: #111827 !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+}
+
+/* Hover dos links - modo claro */
+html:not(.dark) nav[role="navigation"] a.text-gray-900:hover,
+html:not(.dark) nav[role="navigation"] a.hover\:text-primary:hover,
+html:not(.dark) nav[role="navigation"] a:not(.bg-accent):not(.bg-primary):hover {
+  color: #0D3B66 !important;
+}
+
+/* Botão CTA - modo claro */
+html:not(.dark) nav[role="navigation"] a.bg-accent,
+html:not(.dark) nav[role="navigation"] a.bg-primary {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* MODO ESCURO - TODOS OS LINKS DA NAVBAR */
+html.dark nav[role="navigation"] a.text-white,
+html.dark nav[role="navigation"] a.dark\:text-white,
+html.dark nav[role="navigation"] div a.text-white,
+html.dark nav[role="navigation"] div a.dark\:text-white,
+html.dark nav[role="navigation"] a:not(.bg-accent):not(.bg-primary) {
+  color: #FFFFFF !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+}
+
+/* Hover dos links - modo escuro */
+html.dark nav[role="navigation"] a.text-white:hover,
+html.dark nav[role="navigation"] a.dark\:text-white:hover,
+html.dark nav[role="navigation"] a.hover\:text-accent-400:hover,
+html.dark nav[role="navigation"] a.dark\:hover\:text-accent-400:hover,
+html.dark nav[role="navigation"] a:not(.bg-accent):not(.bg-primary):hover {
+  color: #C9A76A !important;
+}
+
+/* Botão CTA - modo escuro */
+html.dark nav[role="navigation"] a.bg-accent,
+html.dark nav[role="navigation"] a.bg-primary {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* FORÇAR CORES DOS ÍCONES - MODO CLARO */
+html:not(.dark) nav[role="navigation"] svg.text-gray-900,
+html:not(.dark) nav[role="navigation"] .navbar-icon.text-gray-900 {
+  color: #111827 !important;
+  stroke: #111827 !important;
+  fill: none !important;
+  opacity: 1 !important;
+}
+
+html:not(.dark) nav[role="navigation"] svg.text-accent-500,
+html:not(.dark) nav[role="navigation"] .navbar-icon.text-accent-500 {
+  color: #C9A76A !important;
+  stroke: #C9A76A !important;
+  fill: none !important;
+  opacity: 1 !important;
+}
+
+/* Ícones dos links do menu - cor padrão azul petróleo */
+html:not(.dark) nav[role="navigation"] a[href] svg,
+html:not(.dark) nav[role="navigation"] a[href] span svg {
+  color: #0D3B66 !important;
+  stroke: #0D3B66 !important;
+  fill: none !important;
+  opacity: 1 !important;
+}
+
+/* Ícones dos links do menu - hover dourado */
+html:not(.dark) nav[role="navigation"] a[href]:hover svg,
+html:not(.dark) nav[role="navigation"] a[href]:hover span svg,
+html:not(.dark) nav[role="navigation"] a[href].group:hover svg {
+  color: #C7A465 !important;
+  stroke: #C7A465 !important;
+}
+
+/* FORÇAR CORES DOS ÍCONES - MODO ESCURO */
+html.dark nav[role="navigation"] svg.text-white,
+html.dark nav[role="navigation"] svg.dark\:text-white,
+html.dark nav[role="navigation"] .navbar-icon.text-white,
+html.dark nav[role="navigation"] .navbar-icon.dark\:text-white {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  fill: none !important;
+  opacity: 1 !important;
+}
+
+html.dark nav[role="navigation"] svg.text-accent-400,
+html.dark nav[role="navigation"] .navbar-icon.text-accent-400 {
+  color: #C9A76A !important;
+  stroke: #C9A76A !important;
+  fill: none !important;
+  opacity: 1 !important;
+}
+
+/* FORÇAR COR DO TEXTO DO LOGO - MODO CLARO */
+html:not(.dark) nav[role="navigation"] a.text-gray-900,
+html:not(.dark) nav[role="navigation"] a.text-gray-900 span {
+  color: #111827 !important;
+  opacity: 1 !important;
+}
+
+/* Texto "013" - sempre dourado/laranja */
+html:not(.dark) nav[role="navigation"] a span.text-accent-500,
+html:not(.dark) nav[role="navigation"] a span[class*="accent"] {
+  color: #C9A76A !important;
+  opacity: 1 !important;
+}
+
+html.dark nav[role="navigation"] a.text-white,
+html.dark nav[role="navigation"] a.dark\:text-white,
+html.dark nav[role="navigation"] a.text-white span:not([class*="accent"]),
+html.dark nav[role="navigation"] a.dark\:text-white span:not([class*="accent"]) {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+/* Texto "013" - sempre dourado/laranja no modo escuro */
+html.dark nav[role="navigation"] a span.text-accent-400,
+html.dark nav[role="navigation"] a span.text-accent-500,
+html.dark nav[role="navigation"] a span[class*="accent"] {
+  color: #C9A76A !important;
+  opacity: 1 !important;
+}
+
+/* FORÇAR COR DOS BOTÕES - MODO CLARO */
+html:not(.dark) nav[role="navigation"] button.text-gray-900,
+html:not(.dark) nav[role="navigation"] button:not(.text-white) {
+  color: #111827 !important;
+  opacity: 1 !important;
+}
+
+html.dark nav[role="navigation"] button.text-white,
+html.dark nav[role="navigation"] button.dark\:text-white {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+/* === REGRA FINAL ABSOLUTA PARA LINKS DO MENU === */
+/* Esta regra sobrescreve TUDO para garantir que os links apareçam */
+html:not(.dark) nav[role="navigation"] div.hidden.lg\:flex a,
+html:not(.dark) nav[role="navigation"] div.hidden.lg\:flex.items-center a {
+  color: #111827 !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+html:not(.dark) nav[role="navigation"] div.hidden.lg\:flex a:hover {
+  color: #0D3B66 !important;
+  -webkit-text-fill-color: #0D3B66 !important;
+}
+
+html.dark nav[role="navigation"] div.hidden.lg\:flex a,
+html.dark nav[role="navigation"] div.hidden.lg\:flex.items-center a {
+  color: #FFFFFF !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+html.dark nav[role="navigation"] div.hidden.lg\:flex a:hover {
+  color: #C9A76A !important;
+  -webkit-text-fill-color: #C9A76A !important;
+}
+
+/* === REGRAS ESPECÍFICAS PARA LOGO - RESTAURAÇÃO COMPLETA === */
+/* Garantir que o Link do logo seja flex horizontal e alinhado */
+nav[role="navigation"] a[aria-label*="Busca Imóveis 013"] {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  color: #FFFFFF !important;
+}
+
+/* Ícone da casa (Home) - SEMPRE dourado/laranja #C9A76A */
+/* Primeiro ícone SVG dentro do logo */
+nav[role="navigation"] a[aria-label*="Busca Imóveis 013"] > svg.navbar-icon:first-of-type,
+nav[role="navigation"] a[aria-label*="Busca Imóveis 013"] > .navbar-icon:first-of-type {
+  color: #C9A76A !important;
+  stroke: #C9A76A !important;
+  fill: none !important;
+  opacity: 1 !important;
+  display: inline-block !important;
+  flex-shrink: 0 !important;
+}
+
+/* Ícone da lupa (Search) - SEMPRE branco #FFFFFF */
+/* Segundo ícone SVG dentro do container do texto */
+nav[role="navigation"] a[aria-label*="Busca Imóveis 013"] div svg.navbar-icon,
+nav[role="navigation"] a[aria-label*="Busca Imóveis 013"] div .navbar-icon {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  fill: none !important;
+  opacity: 1 !important;
+  display: inline-block !important;
+  flex-shrink: 0 !important;
+}
+
+/* Texto "Busca Imóveis" - SEMPRE branco */
+nav[role="navigation"] a[aria-label*="Busca Imóveis 013"] span.text-white,
+nav[role="navigation"] a[aria-label*="Busca Imóveis 013"] div span:not([class*="C9A76A"]) {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+/* Texto "013" - SEMPRE dourado/laranja #C9A76A */
+nav[role="navigation"] a[aria-label*="Busca Imóveis 013"] span[class*="C9A76A"],
+nav[role="navigation"] a[aria-label*="Busca Imóveis 013"] span[style*="#C9A76A"] {
+  color: #C9A76A !important;
+  opacity: 1 !important;
+}
+
+/* === SIDEBAR DASHBOARD - ÍCONES BRANCOS COMPLETOS === */
+/* Sobrescrever TODAS as regras globais - FORÇA BRANCO EM TUDO */
+#dashboard-sidebar svg,
+#dashboard-sidebar button svg,
+#dashboard-sidebar nav svg,
+#dashboard-sidebar svg * {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  fill: none !important;
+}
+
+/* TODOS os elementos SVG internos - FORÇAR BRANCO */
+#dashboard-sidebar svg path,
+#dashboard-sidebar svg line,
+#dashboard-sidebar svg polyline,
+#dashboard-sidebar svg polygon,
+#dashboard-sidebar svg circle,
+#dashboard-sidebar svg rect,
+#dashboard-sidebar svg ellipse,
+#dashboard-sidebar svg g,
+#dashboard-sidebar svg use {
+  stroke: #FFFFFF !important;
+  stroke-width: 2.5 !important;
+  fill: none !important;
+  color: #FFFFFF !important;
+}
+
+/* Ícones ativos - DOURADO em TUDO */
+#dashboard-sidebar button.bg-accent-500\/30 svg,
+#dashboard-sidebar button[class*="bg-accent"] svg {
+  color: #D8B77F !important;
+  stroke: #D8B77F !important;
+}
+
+#dashboard-sidebar button.bg-accent-500\/30 svg path,
+#dashboard-sidebar button.bg-accent-500\/30 svg line,
+#dashboard-sidebar button.bg-accent-500\/30 svg polyline,
+#dashboard-sidebar button.bg-accent-500\/30 svg polygon,
+#dashboard-sidebar button.bg-accent-500\/30 svg circle,
+#dashboard-sidebar button.bg-accent-500\/30 svg rect,
+#dashboard-sidebar button.bg-accent-500\/30 svg ellipse,
+#dashboard-sidebar button.bg-accent-500\/30 svg g,
+#dashboard-sidebar button[class*="bg-accent"] svg path,
+#dashboard-sidebar button[class*="bg-accent"] svg line,
+#dashboard-sidebar button[class*="bg-accent"] svg polyline,
+#dashboard-sidebar button[class*="bg-accent"] svg polygon,
+#dashboard-sidebar button[class*="bg-accent"] svg circle,
+#dashboard-sidebar button[class*="bg-accent"] svg * {
+  stroke: #D8B77F !important;
+  stroke-width: 2.5 !important;
+  fill: none !important;
+  color: #D8B77F !important;
+}
+
+/* Animação Shimmer para efeito de brilho */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Animação Gradient-X para efeito de gradiente animado em texto */
+@keyframes gradient-x {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 6s ease infinite;
+}
+
+/* Hover - DOURADO em TUDO */
+#dashboard-sidebar button:hover svg,
+#dashboard-sidebar button.group:hover svg {
+  color: #D8B77F !important;
+  stroke: #D8B77F !important;
+}
+
+#dashboard-sidebar button:hover svg path,
+#dashboard-sidebar button:hover svg line,
+#dashboard-sidebar button:hover svg polyline,
+#dashboard-sidebar button:hover svg polygon,
+#dashboard-sidebar button:hover svg circle,
+#dashboard-sidebar button:hover svg rect,
+#dashboard-sidebar button:hover svg ellipse,
+#dashboard-sidebar button:hover svg g,
+#dashboard-sidebar button:hover svg *,
+#dashboard-sidebar button.group:hover svg path,
+#dashboard-sidebar button.group:hover svg line,
+#dashboard-sidebar button.group:hover svg * {
+  stroke: #D8B77F !important;
+  stroke-width: 2.5 !important;
+  fill: none !important;
+  color: #D8B77F !important;
+}
+
+/* Sidebar — rótulos sempre claros sobre navy (sobrescreve button:hover global e heranças) */
+#dashboard-sidebar h2,
+#dashboard-sidebar p.text-xs,
+#dashboard-sidebar button span {
+  color: #f9fafb !important;
+  -webkit-text-fill-color: #f9fafb !important;
+}
+
+#dashboard-sidebar button:hover span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+#dashboard-sidebar button.bg-accent-500\/30 span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* === CORREÇÃO DE OVERFLOW DUPLO === */
+/* Remover qualquer overflow desnecessário de containers principais */
+main {
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+  width: 100%;
+  position: relative;
+  height: auto !important;
+  min-height: 100%;
+}
+
+#__next {
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+  height: auto !important;
+  min-height: 100%;
+  position: relative;
+}
+
+/* FORÇAR: #__next NUNCA deve ter scroll */
+#__next,
+#__next[style*="overflow-y"],
+div#__next {
+  overflow-y: visible !important;
+  overflow-x: hidden !important;
+}
+
+/* Hero - garantir que não tenha scroll duplicado */
+section[aria-label*="Hero"],
+section[aria-label*="Hero section"] {
+  overflow: visible !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+  height: auto !important;
+  min-height: 80vh;
+  max-height: none !important;
+}
+
+/* Header fixo com efeito fumaça (blur translúcido) */
+nav[role="navigation"],
+header[role="navigation"] {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 50 !important;
+}
+
+/* Efeito scroll dinâmico no header */
+nav[role="navigation"].scrolled,
+header[role="navigation"].scrolled {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+/* Garantir que wrappers não interfiram no header fixo */
+main,
+.layout-wrapper,
+.content-wrapper {
+  overflow: visible !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+}
+
+/* Remover scroll de todos os containers internos */
+.main-container,
+.content-wrapper,
+.page-wrapper,
+.wrapper {
+  overflow: visible !important;
+  overflow-y: visible !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+/* Garantir que motion.main (ClientLayout) não cause scroll */
+motion.main,
+main[class*="flex-1"],
+main.flex-1 {
+  overflow: visible !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+/* FORÇAR: Todos os containers principais sem scroll */
+body > *,
+body > div,
+body > main {
+  overflow-y: visible !important;
+  overflow-x: hidden !important;
+}
+
+/* Garantir que sections não tenham scroll próprio */
+section {
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+  max-height: none !important;
+}
+
+/* Exceção apenas para elementos que realmente precisam de scroll interno (ex: modais) */
+[role="dialog"],
+.modal,
+[data-modal="true"] {
+  overflow-y: auto !important;
+}
+
+/* Fallback para touch devices */
+@supports (-webkit-touch-callout: none) {
+  html {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  body {
+    -webkit-overflow-scrolling: touch;
+    overflow-y: visible !important;
+  }
+}
+
+/* === REGRA FINAL ABSOLUTA: APENAS HTML COM SCROLL === */
+/* Garantir que body e containers principais NÃO tenham scrollbar */
+body,
+body > *,
+#__next,
+main,
+main[class*="flex-1"],
+motion.main {
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE e Edge */
+}
+
+body::-webkit-scrollbar,
+body > *::-webkit-scrollbar,
+#__next::-webkit-scrollbar,
+main::-webkit-scrollbar,
+main[class*="flex-1"]::-webkit-scrollbar,
+motion.main::-webkit-scrollbar {
+  display: none !important; /* Chrome, Safari, Opera */
+}
+
+/* EXCEÇÃO: Modais podem ter scrollbar */
+[role="dialog"]::-webkit-scrollbar,
+.modal::-webkit-scrollbar,
+[data-modal="true"]::-webkit-scrollbar {
+  display: block !important;
+}
+
+[role="dialog"],
+.modal,
+[data-modal="true"] {
+  scrollbar-width: thin !important;
+  -ms-overflow-style: scrollbar !important;
+}
+

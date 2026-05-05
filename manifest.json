@@ -1,0 +1,38 @@
+[
+  {
+    "url": "http://localhost:3000/",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Evandro\\Projetos\\BI-013-hub\\BI-013-hub-v4.0\\localhost--2025_12_02_14_57_01.report.html",
+    "jsonPath": "C:\\Evandro\\Projetos\\BI-013-hub\\BI-013-hub-v4.0\\localhost--2025_12_02_14_57_01.report.json",
+    "summary": {
+      "performance": 0.27,
+      "accessibility": 0.85,
+      "best-practices": 0.96,
+      "seo": 0.91
+    }
+  },
+  {
+    "url": "http://localhost:3000/",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Evandro\\Projetos\\BI-013-hub\\BI-013-hub-v4.0\\localhost--2025_12_02_15_02_45.report.html",
+    "jsonPath": "C:\\Evandro\\Projetos\\BI-013-hub\\BI-013-hub-v4.0\\localhost--2025_12_02_15_02_45.report.json",
+    "summary": {
+      "performance": 0.26,
+      "accessibility": 0.85,
+      "best-practices": 0.96,
+      "seo": 0.91
+    }
+  },
+  {
+    "url": "http://localhost:3000/",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Evandro\\Projetos\\BI-013-hub\\BI-013-hub-v4.0\\localhost--2025_12_02_14_59_48.report.html",
+    "jsonPath": "C:\\Evandro\\Projetos\\BI-013-hub\\BI-013-hub-v4.0\\localhost--2025_12_02_14_59_48.report.json",
+    "summary": {
+      "performance": 0.27,
+      "accessibility": 0.85,
+      "best-practices": 0.96,
+      "seo": 0.91
+    }
+  }
+]
